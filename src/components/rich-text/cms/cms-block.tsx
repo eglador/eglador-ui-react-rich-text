@@ -5,7 +5,8 @@ import { cn } from "../../../lib/utils";
 import { SettingsIcon } from "../../../lib/icons";
 import { Popover } from "../../../lib/popover";
 import { CmsForm } from "./cms-form";
-import type { CmsBlockSpec, CmsFieldValues } from "./cms-types";
+import { useCmsFieldOptions } from "./cms-field-options-context";
+import type { CmsBlockSpec, CmsFieldSpec, CmsFieldValues } from "./cms-types";
 
 export interface CmsBlockProps {
   spec: CmsBlockSpec;
@@ -109,11 +110,53 @@ function GenericCmsCard({ spec, fields }: GenericCmsCardProps) {
           {entries.map(([field, value]) => (
             <React.Fragment key={field.name}>
               <dt className="text-zinc-500 truncate">{field.label}</dt>
-              <dd className="font-mono text-zinc-700 truncate">{value}</dd>
+              {field.inputType === "select" ? (
+                <CmsSelectSummaryValue
+                  blockType={spec.type}
+                  field={field}
+                  value={value}
+                />
+              ) : (
+                <dd className="font-mono text-zinc-700 truncate">{value}</dd>
+              )}
             </React.Fragment>
           ))}
         </dl>
       )}
     </div>
+  );
+}
+
+interface CmsSelectSummaryValueProps {
+  /** The owning block's type — the key `cmsFieldOptions` is written
+   *  against. */
+  blockType: string;
+  field: CmsFieldSpec;
+  value: string;
+}
+
+/**
+ * One select field in the summary card: the stored value (what actually
+ * reaches the JSON) followed by the matching option's label, so a saved
+ * `channel02` reads as `channel02 · BloombergHT` instead of a bare
+ * code. Labels come from the same resolver the form uses, so a host list
+ * supplied through `cmsFieldOptions` wins over the schema's; a value
+ * that is in no list (a channel that was removed, say) shows on its own.
+ */
+function CmsSelectSummaryValue({
+  blockType,
+  field,
+  value,
+}: CmsSelectSummaryValueProps) {
+  const { options } = useCmsFieldOptions(blockType, field.name, field.options);
+  const label = options.find((option) => option.value === value)?.label;
+
+  return (
+    <dd className="truncate text-zinc-700">
+      <span className="font-mono">{value}</span>
+      {label && label !== value && (
+        <span className="text-zinc-500"> · {label}</span>
+      )}
+    </dd>
   );
 }

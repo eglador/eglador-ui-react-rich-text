@@ -58,6 +58,16 @@ const CHANNEL_OPTIONS: CmsFieldOption[] = [
   { value: "10", label: "SHOWTV" },
 ];
 
+/** RTMP stream channels. A separate list from `CHANNEL_OPTIONS`: the
+ *  RTMP block addresses channels by stream key (`channel01`), not by the
+ *  numeric CMS channel ID the banner block uses. Overridable per host
+ *  through `cmsFieldOptions.canliyayinrtmp.channel`. */
+const RTMP_CHANNEL_OPTIONS: CmsFieldOption[] = [
+  { value: "channel01", label: "Habertürk" },
+  { value: "channel02", label: "BloombergHT" },
+  { value: "channel03", label: "ShowTV" },
+];
+
 /** Market widgets. Values mirror the CMS `usd_eur` select. */
 const MARKET_OPTIONS: CmsFieldOption[] = [
   { value: "88", label: "$ - Dolar" },
@@ -93,9 +103,18 @@ export const CMS_BLOCK_SCHEMA: CmsBlockSpec[] = [
   },
   {
     type: "canliyayin",
-    title: "Canlı Yayın",
+    title: "Canlı Yayın Banner",
     icon: icon(VideoIcon),
-    keywords: ["canli", "canlı", "yayin", "live", "tv", "kanal"],
+    keywords: [
+      "canli",
+      "canlı",
+      "yayin",
+      "yayın",
+      "banner",
+      "live",
+      "tv",
+      "kanal",
+    ],
     fields: [
       {
         name: "channel",
@@ -108,6 +127,34 @@ export const CMS_BLOCK_SCHEMA: CmsBlockSpec[] = [
         label: "Hizalama",
         inputType: "select",
         options: POSITION_LEFT_RIGHT,
+      },
+    ],
+  },
+  {
+    // Sibling of `canliyayin`: the RTMP stream variant. Its own node
+    // type, so it serializes as
+    // `{"type":"canliyayinrtmp","version":1,"format":"","channel":"channel01"}`.
+    type: "canliyayinrtmp",
+    title: "Canlı Yayın RTMP",
+    description: "RTMP yayın akışı",
+    icon: icon(VideoIcon),
+    keywords: [
+      "canli",
+      "canlı",
+      "yayin",
+      "yayın",
+      "rtmp",
+      "live",
+      "stream",
+      "tv",
+      "kanal",
+    ],
+    fields: [
+      {
+        name: "channel",
+        label: "Kanal",
+        inputType: "select",
+        options: RTMP_CHANNEL_OPTIONS,
       },
     ],
   },

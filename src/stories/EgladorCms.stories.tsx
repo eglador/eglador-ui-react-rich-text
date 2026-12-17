@@ -377,6 +377,13 @@ const CHANNELS = [
   { value: "77", label: "Haber 77" },
 ];
 
+/** The same site's RTMP stream keys — a different list from the banner
+ *  channels above, overridden on its own block type. */
+const RTMP_CHANNELS = [
+  { value: "channel01", label: "Habertürk" },
+  { value: "channel04", label: "Eglador TV" },
+];
+
 /** Async on purpose — exercises the loading state and the cache. */
 const loadMarkets = () =>
   new Promise<{ value: string; label: string }[]>((resolve) =>
@@ -438,6 +445,7 @@ export const HostSuppliedOptions: Story = {
         initialJson={STALE_CHANNEL_JSON}
         cmsFieldOptions={{
           canliyayin: { channel: CHANNELS },
+          canliyayinrtmp: { channel: RTMP_CHANNELS },
           piyasa: { usd_eur: loadMarkets },
           "*": {
             position: [
@@ -453,7 +461,8 @@ export const HostSuppliedOptions: Story = {
         <RichTextOutput defaultTab="json" />
       </RichTextEditor>
       <p className="mt-2 text-xs text-zinc-500">
-        “+” → Canlı Yayın: kanallar yukarıdaki listeden gelir. Piyasa: seçenekler
+        “+” → Canlı Yayın Banner: kanallar yukarıdaki listeden gelir. Canlı
+        Yayın RTMP: kendi stream key listesini kullanır. Piyasa: seçenekler
         yüklenene kadar select bekler. Mevcut bloğun dişlisi: kanal 999 “listede
         yok” olarak korunur.
       </p>
