@@ -214,7 +214,7 @@ They are already in `defaultNodes` and `defaultBlocks`, so a plain `<RichTextEdi
 
 ### Types
 
-`360resim` · `canliyayin` · `countdown` · `depomkacadolar` · `depremler` · `dikeyciftli` · `dikeylink` · `flourish` · `galeri` · `habericionecikanlar` · `habericireklam` · `havadurumu` · `kredihesaplama` · `kurcevirici` · `linkEmbed` · `mansethaberresim` · `ozelharf` · `piyasa` · `quato1` · `resimliquato` · `sabitlink` · `yatayciftli` · `yataytekli`
+`360resim` · `canliyayin` · `canliyayinrtmp` · `countdown` · `depomkacadolar` · `depremler` · `dikeyciftli` · `dikeylink` · `flourish` · `galeri` · `habericionecikanlar` · `habericireklam` · `havadurumu` · `kredihesaplama` · `kurcevirici` · `linkEmbed` · `mansethaberresim` · `ozelharf` · `piyasa` · `quato1` · `resimliquato` · `sabitlink` · `yatayciftli` · `yataytekli`
 
 Social / media embeds, each its own type: `twitter` · `instagram` · `soundcloud` · `googlemap` — all `url` + optional `position`. These were previously one `linkEmbed` block with an `embed` select; that select is gone and `linkEmbed` is now the plain-link case (`url` + `position`). **YouTube and audio are not among them** — the built-in `youtube` and `audio` blocks already cover those, with real players in the editor.
 
@@ -233,6 +233,7 @@ Several types carry a fixed option list whose **values are the CMS IDs** that re
 | Type | Field | Values |
 |---|---|---|
 | `canliyayin` | `channel` | `300` BHT TV · `100` HT TV · `10` SHOWTV |
+| `canliyayinrtmp` | `channel` | `channel01` Habertürk · `channel02` BloombergHT · `channel03` ShowTV |
 | `piyasa` | `usd_eur` | `88` Dolar · `89` Euro · `1` BIST 100 |
 | `havadurumu` | `widget` | `100` |
 | `depomkacadolar`, `kredihesaplama` | `widget` | `hesaplayici` |
